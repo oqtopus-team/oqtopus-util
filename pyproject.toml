@@ -25,6 +25,16 @@ dependencies = [
   "pyyaml>=6.0.3",
 ]
 
+[project.optional-dependencies]
+otel = [
+  "opentelemetry-api>=1.27.0",
+  "opentelemetry-sdk>=1.27.0",
+  "opentelemetry-distro>=0.48b0",
+  "opentelemetry-exporter-otlp>=1.27.0",
+  "opentelemetry-instrumentation-grpc>=0.48b0",
+  "opentelemetry-instrumentation-system-metrics>=0.48b0",
+]
+
 [project.urls]
 documentation = "https://oqtopus-util.readthedocs.io/"
 repository = "https://github.com/oqtopus-team/oqtopus-util"
