@@ -18,6 +18,10 @@ updates:
       github-actions:
         patterns:
           - "*"
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "uv"
     directory: "/"
@@ -29,5 +33,9 @@ updates:
       prefix: "chore(deps)"
     groups:
       python-dependencies:
+        patterns:
+          - "*"
+      python-security:
+        applies-to: security-updates
         patterns:
           - "*"
