@@ -105,7 +105,7 @@ def _replace_env(match: re.Match) -> str:
     return "null"
 
 
-def _expand_tilde_path_values(value: Any) -> Any:  # noqa: ANN401
+def _expand_tilde_path_values(value: Any) -> Any:  # ruff: ignore[any-type]
     """Recursively expand path-like string values that start with ``~``.
 
     Args:

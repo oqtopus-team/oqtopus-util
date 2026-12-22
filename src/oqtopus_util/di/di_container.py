@@ -58,7 +58,7 @@ class DiContainer:
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
-    def get(self, name: str) -> Any:  # noqa: ANN401
+    def get(self, name: str) -> Any:  # ruff: ignore[any-type]
         """Retrieve a dependency by name.
 
         Behavior:
@@ -82,10 +82,10 @@ class DiContainer:
             ImportError: If module/class cannot be imported.
             TypeError: If constructor arguments mismatch.
 
-        """  # noqa: DOC502
+        """  # ruff: ignore[extraneous-docstring-exception]
         return self._get(name, resolving=())
 
-    def _get(self, name: str, resolving: tuple[str, ...]) -> Any:  # noqa: ANN401
+    def _get(self, name: str, resolving: tuple[str, ...]) -> Any:  # ruff: ignore[any-type]
         """Resolve a dependency with cycle detection context.
 
         Args:
@@ -142,7 +142,7 @@ class DiContainer:
         self,
         name: str,
         resolving: tuple[str, ...],
-    ) -> Any:  # noqa: ANN401
+    ) -> Any:  # ruff: ignore[any-type]
         """Create a new instance for a given component name.
 
         `_target_` is mandatory. Other keys starting with "_" are ignored.
@@ -184,7 +184,7 @@ class DiContainer:
             message = f"Failed to instantiate {klass.__name__} with arguments {kwargs}"
             raise TypeError(message) from exc
 
-    def _resolve_value(self, value: Any, resolving: tuple[str, ...]) -> Any:  # noqa: ANN401
+    def _resolve_value(self, value: Any, resolving: tuple[str, ...]) -> Any:  # ruff: ignore[any-type]
         """Resolve @-references recursively within config values.
 
         - If value is a string starting with "@", treat it as a dependency reference.
