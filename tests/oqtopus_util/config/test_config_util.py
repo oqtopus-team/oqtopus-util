@@ -325,7 +325,7 @@ def test_tilde_paths_are_expanded_to_absolute_paths(temp_config_file: Path):
     assert cfg["home_dir"] == str(home)
     assert cfg["cache_dir"] == str(home / "oqtopus" / "cache")
     assert cfg["nested"][0] == str(home / ".config" / "oqtopus")
-    assert cfg["nested"][1] == "/tmp/fixed"  # noqa: S108
+    assert cfg["nested"][1] == "/tmp/fixed"  # ruff: ignore[hardcoded-temp-file]
     assert cfg["label"] == "release~candidate"
 
 
@@ -379,7 +379,7 @@ def test_mask_sensitive_info_recurses_into_nested_dict():
     }
     result = mask_sensitive_info(config)
     assert result["database"]["host"] == "db.example.com"
-    assert result["database"]["db_password"] == "***MASKED***"  # noqa: S105
+    assert result["database"]["db_password"] == "***MASKED***"  # ruff: ignore[hardcoded-password-string]
     assert result["openai_api_key"] == "***MASKED***"
 
 
